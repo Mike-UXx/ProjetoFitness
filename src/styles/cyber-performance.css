@@ -1,0 +1,172 @@
+/**
+ * Leader Fitness — Cyber-Performance Design System
+ * Estilos globais e utilitários que complementam o tema AntD ConfigProvider.
+ *
+ * Tokens visuais:
+ *   --neon:    #FF003C  (Vermelho Neon — acento primário)
+ *   --bg:      #0D0D0D  (Fundo profundo)
+ *   --surface: #141414  (Superfície elevada — Sidebar, Header)
+ *   --card:    #1A1A1A  (Cards e painéis)
+ *   --border:  #333333  (Bordas padrão)
+ */
+
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #0D0D0D;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar Cyber ──────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0D0D0D; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #FF003C; }
+
+/* ── Tipografia utilitária ────────────────────────────────── */
+.mono {
+  font-family: 'JetBrains Mono', 'Courier New', Courier, monospace !important;
+}
+
+.text-neon  { color: #FF003C !important; }
+.text-green { color: #32CB63 !important; }
+.text-yellow{ color: #FFCB00 !important; }
+.text-muted { color: #4D4D4D !important; }
+.text-sec   { color: #8C8C8C !important; }
+
+/* ── Layout utilitários ───────────────────────────────────── */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── Neon Glow classes ────────────────────────────────────── */
+.glow-neon {
+  box-shadow: 0 0 15px rgba(255, 0, 60, 0.3), 0 0 40px rgba(255, 0, 60, 0.08);
+}
+
+.glow-neon-strong {
+  box-shadow: 0 0 24px rgba(255, 0, 60, 0.55), 0 4px 20px rgba(255, 0, 60, 0.35);
+}
+
+.glow-green {
+  box-shadow: 0 0 12px rgba(50, 203, 99, 0.3);
+}
+
+/* ── Grade de fundo decorativa ────────────────────────────── */
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(rgba(255,0,60,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,0,60,0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ── Acento superior de card ──────────────────────────────── */
+.card-accent-top::before {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: #FF003C;
+  border-radius: 12px 12px 0 0;
+}
+
+/* ── Ant Design overrides específicos ────────────────────── */
+
+/* Sider background */
+.ant-layout-sider {
+  background: #141414 !important;
+}
+
+/* Menu items no sidebar */
+.ant-menu-dark .ant-menu-item-selected {
+  background-color: rgba(255, 0, 60, 0.12) !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: #FF003C;
+  border-radius: 0 2px 2px 0;
+}
+
+/* Input dark */
+.ant-input,
+.ant-input-affix-wrapper {
+  background-color: #1A1A1A !important;
+  border-color: #333 !important;
+  color: #F2F2F2 !important;
+}
+
+.ant-input::placeholder { color: #4D4D4D !important; }
+
+/* Select dark */
+.ant-select-selector {
+  background-color: #1A1A1A !important;
+  border-color: #333 !important;
+  color: #F2F2F2 !important;
+}
+
+/* Textarea dark */
+.ant-input-textarea textarea {
+  background-color: #1A1A1A !important;
+  border-color: #333 !important;
+  color: #F2F2F2 !important;
+  resize: none;
+}
+
+/* Progress trail */
+.ant-progress-inner {
+  background-color: #222 !important;
+}
+
+/* Tag dark */
+.ant-tag { border-radius: 6px; }
+
+/* Tooltip dark */
+.ant-tooltip-inner {
+  background: #1A1A1A !important;
+  border: 1px solid #333 !important;
+  color: #F2F2F2 !important;
+  border-radius: 8px;
+}
+
+.ant-tooltip-arrow::before {
+  background: #1A1A1A !important;
+}
+
+/* Animação de entrada suave para cards */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.3s ease forwards;
+}
+
+/* Pulse para alertas críticos */
+@keyframes neonPulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(255,0,60,0.3); }
+  50%       { box-shadow: 0 0 16px rgba(255,0,60,0.7); }
+}
+
+.alert-pulse {
+  animation: neonPulse 2s ease-in-out infinite;
+}
